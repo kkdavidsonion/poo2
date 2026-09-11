@@ -17,9 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from ListadeTarefas.views import home
+from ListadeTarefas.views import home, tarefa_listar
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', home)
+    path('', tarefa_listar)
 ]
