@@ -5,11 +5,13 @@ from ListadeTarefas.models import tarefa
 
 # Create your views here.
 
-def home(request):
-    return render (request, "ListadeTarefas/home.html")
+class TarefaListView(ListView):
+    model = Tarefa
 
-def tarefa_listar(request):
-    tarefas = tarefa.objects.all()
-    return render(request, "listadeTarefas/tarefas_listar.html", {"tarefas" : tarefas})
+class TarefaCreateView (CreateView):
+    model = tarefa
+    fields = ["titulo", "criado_em", "prazoLimite",
+              "terminado_em", "pesssoa_responsavel"]
+    success_url = reverse_lazy("tarefa_list")
 
 

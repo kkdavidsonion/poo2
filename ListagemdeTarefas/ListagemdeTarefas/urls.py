@@ -21,5 +21,6 @@ from ListadeTarefas.views import home, tarefa_listar
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', tarefa_listar)
+    path('', TarefaListView.as_view(), name = "tarefe_list"),
+    path("create", TarefaCreateView.as_view())
 ]
