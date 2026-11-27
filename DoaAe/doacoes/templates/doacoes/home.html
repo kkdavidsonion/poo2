@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f7f2">
+    <meta name="description" content="DoaAê conecta pessoas que querem doar a quem precisa de alimentos, roupas e apoio financeiro.">
+    <title>DoaAê — solidariedade que chega a quem precisa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { color-scheme: light; --ink: #18352d; --muted: #64746b; --green: #236b50; --lime: #d9ed9a; --paper: #f8f7f2; --line: #e5e8df; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+        a { color: inherit; }
+        .wrap { width: min(1120px, calc(100% - 48px)); margin: auto; }
+        header { position: sticky; top: 0; z-index: 1000; padding: 10px 0; border-bottom: 1px solid var(--line); background: #fffefa; }
+        nav { display: flex; align-items: center; justify-content: flex-start; }
+        .brand { display: inline-flex; align-items: center; color: var(--green); font-family: "Caveat", cursive; font-size: 2.3rem; font-weight: 700; letter-spacing: 0; text-decoration: none; }
+        .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; padding: 70px 0 82px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+        .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+        h1 { max-width: 680px; margin: 20px 0; font-size: clamp(2.8rem, 6vw, 5rem); line-height: .99; letter-spacing: -.065em; }
+        h1 em { color: var(--green); font-style: normal; }
+        .primary-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 14px 20px; border-radius: 999px; background: var(--green); color: white; font-size: .94rem; font-weight: 750; text-decoration: none; transition: transform .2s, background .2s; }
+        .primary-link:hover { background: #174f3b; transform: translateY(-2px); }
+        .lead { max-width: 570px; color: var(--muted); font-size: 1.12rem; line-height: 1.75; }
+        .hero-card { position: relative; padding: 34px; border-radius: 28px; background: #e9f0df; overflow: hidden; }
+        .hero-card::after { content: ""; position: absolute; width: 220px; height: 220px; right: -80px; top: -75px; border: 1px solid #c9d8b7; border-radius: 50%; box-shadow: 0 0 0 24px #e9f0df, 0 0 0 25px #c9d8b7, 0 0 0 49px #e9f0df, 0 0 0 50px #c9d8b7; opacity: .8; }
+        .card-label { position: relative; z-index: 1; color: var(--muted); font-size: .82rem; font-weight: 700; }
+        .heart { position: relative; z-index: 1; display: grid; place-items: center; width: 76px; height: 76px; margin: 40px 0 28px; border-radius: 24px; background: var(--lime); font-size: 2rem; }
+        .hero-card h2 { position: relative; z-index: 1; max-width: 320px; margin: 0; font-size: 1.75rem; line-height: 1.2; letter-spacing: -.04em; }
+        .hero-card p { position: relative; z-index: 1; max-width: 330px; margin-bottom: 0; color: var(--muted); line-height: 1.65; }
+        .section { padding: 68px 0; border-top: 1px solid var(--line); }
+        .section-head { max-width: 630px; margin-bottom: 32px; }
+        .section h2 { margin: 12px 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; }
+        .section-head p { color: var(--muted); line-height: 1.7; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .feature { min-height: 190px; padding: 25px; border: 1px solid var(--line); border-radius: 20px; background: #fffefa; }
+        .feature-icon { font-size: 1.45rem; }
+        .feature h3 { margin: 17px 0 8px; font-size: 1.05rem; }
+        .feature p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.65; }
+        .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .step { padding-top: 18px; border-top: 2px solid #cbd8c7; }
+        .step-number { color: var(--green); font-size: .78rem; font-weight: 800; letter-spacing: .1em; }
+        .step h3 { margin: 12px 0 7px; font-size: 1rem; }
+        .step p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+        .closing { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 35px; border-radius: 24px; background: var(--green); color: white; }
+        .closing h2 { margin: 0 0 8px; font-size: 1.65rem; letter-spacing: -.04em; }
+        .closing p { margin: 0; color: #d3e5d9; line-height: 1.6; }
+        .closing strong { flex: 0 0 auto; padding: 12px 17px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: .9rem; }
+        footer { padding: 28px 0; color: var(--muted); font-size: .85rem; }
+        @media (max-width: 760px) { .hero { grid-template-columns: 1fr; gap: 38px; padding: 48px 0 60px; } .grid { grid-template-columns: 1fr; } .feature { min-height: auto; } .flow { grid-template-columns: repeat(2, 1fr); row-gap: 30px; } .closing { align-items: flex-start; flex-direction: column; } }
+        @media (max-width: 460px) { .wrap { width: min(100% - 32px, 1120px); } .hero-card { padding: 25px; } .flow { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="wrap" aria-label="Navegacao principal">
+            <a class="brand" href="#inicio">DoaAê</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero wrap" id="inicio">
+            <div>
+                <span class="eyebrow">Projeto de impacto social</span>
+                <h1>Uma doação pode mudar o dia de <em>alguém.</em></h1>
+                <p class="lead">O DoaAê é uma plataforma que conecta doadores a pessoas e instituições que precisam de apoio. Alimentos, roupas e recursos financeiros encontram o caminho certo com mais organização e confiança.</p>
+                <a class="primary-link" href="/projeto/">Conheça a página do projeto <span aria-hidden="true">→</span></a>
+            </div>
+            <aside class="hero-card" aria-label="Propósito do projeto">
+                <span class="card-label">NOSSO PROPÓSITO</span>
+                <div class="heart" aria-hidden="true">♡</div>
+                <h2>Solidariedade com destino certo.</h2>
+                <p>Facilitar cada etapa da doação, do primeiro gesto até a confirmação de que a ajuda chegou.</p>
+            </aside>
+        </section>
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="eyebrow">Como a ideia funciona</span>
+                    <h2>Uma rede feita para ajudar.</h2>
+                    <p>O projeto reúne diferentes participantes em um só lugar para tornar as doações mais simples de encontrar, combinar e acompanhar.</p>
+                </div>
+                <div class="grid">
+                    <article class="feature"><span class="feature-icon" aria-hidden="true">♧</span><h3>Doadores</h3><p>Divulgam o que têm disponível, informam as condições dos itens e combinam a retirada ou entrega.</p></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true">⌂</span><h3>Pessoas e instituições</h3><p>Registram necessidades e solicitações para encontrar doações que façam diferença.</p></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true">✳</span><h3>Campanhas</h3><p>Organizam arrecadações coletivas e aproximam apoiadores de causas locais.</p></article>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="eyebrow">Da oferta ao recebimento</span>
+                    <h2>O caminho de uma doação.</h2>
+                </div>
+                <div class="flow">
+                    <article class="step"><span class="step-number">01 — CADASTRO</span><h3>Alguém oferece</h3><p>O doador informa os itens, a categoria e a localização.</p></article>
+                    <article class="step"><span class="step-number">02 — CONEXÃO</span><h3>Uma necessidade encontra oferta</h3><p>A doação atende uma solicitação ou apoia uma campanha ativa.</p></article>
+                    <article class="step"><span class="step-number">03 — COMBINAÇÃO</span><h3>Entrega agendada</h3><p>As partes definem como e quando a doação será entregue.</p></article>
+                    <article class="step"><span class="step-number">04 — CONCLUSÃO</span><h3>Ajuda confirmada</h3><p>O recebimento é validado para dar transparência ao processo.</p></article>
+                </div>
+            </div>
+        </section>
+        <section class="wrap" aria-label="Resumo do projeto">
+            <div class="closing">
+                <div><h2>DoaAê: doar, conectar, transformar.</h2><p>Uma proposta de tecnologia a serviço da comunidade e da solidariedade.</p></div>
+                <strong>Alimentos · Roupas · Apoio</strong>
+            </div>
+        </section>
+    </main>
+    <footer class="wrap">DoaAê — proposta de plataforma para conectar doações a quem precisa.</footer>
+</body>
+</html>
