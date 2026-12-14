@@ -1,0 +1,20 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#174f3b">
+  <meta name="description" content="DoaAê conecta doadores a instituições que precisam de ajuda.">
+  <title>{% block title %}DoaAê — conectando quem doa a quem precisa{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'doacoes/site.css' %}?v=2">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="header"><nav class="nav wrap" aria-label="Navegação principal">
+  <a class="brand" href="{% url 'home' %}" aria-label="DoaAê, página inicial">Doa<span>Aê</span></a>
+  <div class="nav-links"><a href="{% url 'home' %}#ofertas">Encontrar doações</a><a href="{% url 'home' %}#necessidades">Instituições</a>
+  {% if user.is_authenticated %}<a href="{% url 'dashboard' %}">Meu painel</a><form class="inline" action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="nav-button" type="submit">Sair</button></form>
+  {% else %}<a href="{% url 'login' %}">Entrar</a><a class="button button-small" href="{% url 'signup' %}">Criar conta</a>{% endif %}</div>
+</nav></header>
+{% if messages %}<div class="wrap messages" role="status" aria-live="polite">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+<main id="conteudo">{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="{% url 'home' %}">Doa<span>Aê</span></a><p>Conectando quem doa a quem precisa, com cuidado e transparência.</p><small>© {% now "Y" %} DoaAê · Feito para aproximar pessoas.</small></div></footer>
+</body></html>

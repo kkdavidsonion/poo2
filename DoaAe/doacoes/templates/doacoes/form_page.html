@@ -1,0 +1,20 @@
+{% extends 'doacoes/base.html' %}
+{% block title %}{{ title }} · DoaAê{% endblock %}
+{% block content %}
+<section class="form-layout wrap">
+  <div class="form-intro"><span class="eyebrow">{{ title }}</span><h1>{{ title }}</h1><p>{{ intro }}</p><div class="form-promise"><span>💚</span><div><strong>Uma rede feita com cuidado</strong><small>Seus dados ajudam a conectar doações com segurança.</small></div></div></div>
+  <div class="form-card"><form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      {% if field.name == 'role' %}
+        <fieldset class="form-field choice-field"><legend>{{ field.label }}{% if field.field.required %}<span aria-hidden="true"> *</span>{% endif %}</legend>{{ field }}{% for error in field.errors %}<small class="field-error" role="alert">{{ error }}</small>{% endfor %}</fieldset>
+      {% else %}
+        <div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span aria-hidden="true"> *</span>{% endif %}</label>{{ field }}{% if field.help_text %}<small class="help-text">{{ field.help_text|safe }}</small>{% endif %}{% for error in field.errors %}<small class="field-error" role="alert">{{ error }}</small>{% endfor %}</div>
+      {% endif %}
+    {% endfor %}
+    <button class="button form-submit" type="submit">{{ submit|default:"Salvar" }} <span aria-hidden="true">→</span></button>
+    {% if signup %}<p class="form-footnote">Já tem uma conta? <a href="{% url 'login' %}">Entre aqui</a></p>{% elif title == 'Bem-vindo de volta' %}<p class="form-footnote">Ainda não tem conta? <a href="{% url 'signup' %}">Cadastre-se gratuitamente</a></p>{% endif %}
+  </form></div>
+</section>
+{% endblock %}
